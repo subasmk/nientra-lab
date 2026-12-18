@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>VULNERABLE LAB - security testing only</title>
+<style>
+  body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f5f6f8;color:#14181f}
+  .warn{background:#c0141c;color:#fff;padding:18px 20px;font-weight:700;letter-spacing:.02em;text-align:center}
+  .warn small{display:block;font-weight:400;opacity:.92;margin-top:6px;letter-spacing:0}
+  main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:26px;margin:0 0 6px}
+  p.sub{margin:0 0 28px;color:#5b6472}
+  .card{background:#fff;border:1px solid #e2e5ea;border-radius:12px;padding:18px 20px;margin:0 0 14px}
+  .card h2{font-size:17px;margin:0 0 6px}
+  .card p{margin:0 0 10px;color:#3d4652}
+  code{background:#eef1f5;border-radius:5px;padding:2px 6px;font-size:14px}
+  a.btn{display:inline-block;background:#14181f;color:#fff;text-decoration:none;padding:8px 14px;border-radius:8px;font-size:14px;font-weight:600}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a2b00;background:#ffe9d6;border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:2px}
+  footer{max-width:760px;margin:0 auto;padding:0 20px 48px;color:#6b7280;font-size:13px}
+</style>
+</head>
+<body>
+<div class="warn">
+  VULNERABLE LAB - for security testing only, do not use for anything real
+  <small>Every weakness here is intentional. All data is fake. No accounts, no login, nothing stored.</small>
+</div>
+<main>
+  <h1>Nientra Recon Lab</h1>
+  <p class="sub">A deliberately weak target, built to test ReconTriage against known findings.</p>
+
+  <div class="card">
+    <h2>1. Missing security headers <span class="tag">headers</span></h2>
+    <p>This deployment sets no CSP, no X-Frame-Options, no Referrer-Policy, no Permissions-Policy and no X-Content-Type-Options. The response also allows any origin.</p>
+    <p><code>python recontriage.py headers lab-headers.txt</code></p>
+  </div>
+
+  <div class="card">
+    <h2>2. Reflected query parameter <span class="tag">reflected</span></h2>
+    <p>The search page writes the <code>q</code> value straight into the page as HTML.</p>
+    <a class="btn" href="/search.html?q=welcome">Open search page</a>
+  </div>
+
+  <div class="card">
+    <h2>3. Open redirect <span class="tag">redirect</span></h2>
+    <p><code>/api/go?next=</code> sends the browser to whatever destination it is given. Restricted here to example.com and example.org so the lab cannot be used for real phishing.</p>
+    <a class="btn" href="/api/go?next=https%3A%2F%2Fexample.com%2F">Try the redirect</a>
+  </div>
+
+  <div class="card">
+    <h2>4. IDOR-style JSON endpoint <span class="tag">idor</span></h2>
+    <p><code>/api/user?id=2</code> returns another user's record with no authorization check at all. The records are invented.</p>
+    <a class="btn" href="/api/user?id=2">Fetch user 2</a>
+  </div>
+</main>
+<footer>Built by Nientra as a training target for its own tool. Not a product, not a client site, not connected to any real system.</footer>
+</body>
+</html>
